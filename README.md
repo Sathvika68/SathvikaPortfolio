@@ -1,47 +1,37 @@
 # Sathvika K · Portfolio
 
-My personal portfolio site. It covers my experience as an AI Engineer, my skills, education and contact details.
+My personal portfolio site: the LLM systems I have built, how I work, my experience, skills and education.
 
-🔗 **Live site:** [sathvikaportfolio.vercel.app](https://sathvikaportfolio.vercel.app/)
+🔗 **Live site:** [sathvikak.vercel.app](https://sathvikak.vercel.app/)
 
 ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![Framer Motion](https://img.shields.io/badge/Framer%20Motion-0055FF?style=flat-square&logo=framer&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 
 ---
 
 ## ✨ Sections
 
-- **Hero:** introduction with a rotating role title
-- **About:** summary and key highlights
-- **Experience:** expandable cards for each role, with metrics and highlights
-- **Career Timeline:** a visual timeline of my roles
-- **Skills:** tech stack grouped by area
-- **Education:** degrees and certifications
-- **Contact:** ways to get in touch
+- **Hero:** headline and an animated diagram of how my systems are built
+- **Systems in production:** flow diagrams for each system, showing model steps vs code steps
+- **How I work:** the principles behind the systems
+- **Experience:** an expandable timeline of roles
+- **Skills:** each skill group and where I used it
+- **Education and certifications**
+- **Contact**
 
 ## 🛠️ Built With
 
 - **React 19** (Create React App)
-- **Framer Motion** for animations
-- **react-intersection-observer** for scroll-triggered reveals
-- **react-scroll** for smooth in-page navigation
+- Plain CSS, no UI framework
 - Deployed on **Vercel**
 
 ## 📁 Project Structure
 
 ```
 src/
-├── App.js
-└── components/
-    ├── Navbar.js
-    ├── Hero.js
-    ├── About.js
-    ├── Experience.js
-    ├── Timeline.js
-    ├── Skills.js
-    ├── Education.js
-    └── Contact.js
+├── App.js     # page sections and layout
+├── App.css    # styles
+└── data.js    # all site content (edit this to update the site)
 ```
 
 ## 🚀 Run Locally
