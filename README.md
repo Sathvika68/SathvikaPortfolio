@@ -2,7 +2,7 @@
 
 My personal portfolio site: the LLM systems I have built, how I work, my experience, skills and education.
 
-🔗 **Live site:** [sathvikak.vercel.app](https://sathvikak.vercel.app/)
+🔗 **Live site:** [sathvika-portfolio-ten.vercel.app](https://sathvika-portfolio-ten.vercel.app/)
 
 ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
