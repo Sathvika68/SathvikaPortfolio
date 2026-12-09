@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
 const roles = [
+  'AI Engineer',
+  'Healthcare AI Builder',
   'Generative AI Engineer',
   'LLM Systems Architect',
   'RAG Pipeline Builder',
@@ -136,11 +138,11 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
               style={{ fontSize: 17, color: '#475569', maxWidth: 540, lineHeight: 1.8, marginBottom: 40 }}
             >
-              Generative AI Engineer with ~5 years of experience building practical AI solutions
-              across <span style={{ color: '#4f46e5', fontWeight: 600 }}>telecom</span>,{' '}
-              <span style={{ color: '#4f46e5', fontWeight: 600 }}>healthcare</span>, and{' '}
+              AI Engineer with 5+ years of experience building production AI solutions
+              across <span style={{ color: '#4f46e5', fontWeight: 600 }}>healthcare</span>,{' '}
+              <span style={{ color: '#4f46e5', fontWeight: 600 }}>telecom</span>, and{' '}
               <span style={{ color: '#4f46e5', fontWeight: 600 }}>financial</span> domains.
-              Specializing in LLMs, RAG systems, and Azure OpenAI.
+              Specializing in LLMs, RAG systems, vLLM, and Azure AI Foundry.
             </motion.p>
 
             {/* Buttons */}

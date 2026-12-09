@@ -159,7 +159,7 @@ export default function Skills() {
           }}>Also proficient in</p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center' }}>
             {['FastAPI', 'Docker', 'Kubernetes', 'PostgreSQL', 'MongoDB', 'Redis',
-              'HuggingFace', 'FAISS', 'Pinecone', 'Azure Cognitive Search', 'Databricks', 'dbt',
+              'HuggingFace', 'FAISS', 'Pinecone', 'Azure AI Search', 'Azure AI Foundry', 'vLLM', 'Databricks', 'dbt',
             ].map((tool) => (
               <span key={tool} style={{
                 padding: '7px 18px',

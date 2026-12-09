@@ -14,7 +14,7 @@ const techStack = [
 ];
 
 const highlights = [
-  { num: '~5', label: 'Years of Experience', color: '#4f46e5' },
+  { num: '5+', label: 'Years of Experience', color: '#4f46e5' },
   { num: '3', label: 'Industries', color: '#0891b2' },
   { num: '10+', label: 'Production AI Systems', color: '#0d9488' },
 ];

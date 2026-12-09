@@ -4,18 +4,46 @@ import { useInView } from 'react-intersection-observer';
 
 const experiences = [
   {
-    id: 'verizon',
+    id: 'erisa',
     badge: 'Current Role',
     badgeColor: '#16a34a',
     badgeBg: 'rgba(22,163,74,0.08)',
+    company: 'ERISA Recovery',
+    title: 'AI Engineer',
+    period: 'Jun 2026 – Present',
+    location: 'Plano, Texas',
+    logo: 'E',
+    logoColor: '#0d9488',
+    logoBg: 'rgba(13,148,136,0.08)',
+    description: 'Building production LLM services for healthcare revenue recovery in a HIPAA-regulated environment, and moving AI workloads from on-prem GPU servers to Azure AI Foundry.',
+    metrics: [
+      { value: '30K+', label: 'Records Validated', color: '#0d9488', icon: '✅' },
+      { value: '305', label: 'Calls Tested', color: '#4f46e5', icon: '📞' },
+    ],
+    highlights: [
+      { title: 'AI Backlog Triage & Recommendation Engine', desc: 'LLM reads case notes while Python applies all calculations and decision rules; validated on 30,000+ historical records and approved for daily leadership reporting', icon: '🗂️' },
+      { title: 'Medical Document Timeline Summarizer', desc: 'FastAPI + vLLM + SSE on-prem, plus an Azure AI Foundry version with OCR and PHI de-identification so the model only sees de-identified text', icon: '🩺' },
+      { title: 'Similar-Case Scoring Engine', desc: 'Deterministic 3-tier matching with 29 reason-code weights, validated against warehouse records and expert feedback', icon: '🎯' },
+      { title: 'LLM-Powered Call Summarization', desc: 'Two-tier verification fixed calls linked to the wrong records (tested on 305 calls); migrated serving from Ollama to vLLM', icon: '📞' },
+      { title: 'Azure Migration & Reliability', desc: 'Function Apps, Container Apps, Azure DevOps CI/CD, Key Vault and managed identity; fixed silent input truncation in a production LLM pipeline', icon: '☁️' },
+    ],
+    tags: ['Azure AI Foundry', 'vLLM', 'FastAPI', 'Python', 'SQL Server', 'PHI De-identification', 'HIPAA'],
+    cardBg: 'linear-gradient(135deg, rgba(13,148,136,0.05) 0%, rgba(255,255,255,1) 100%)',
+    borderColor: 'rgba(13,148,136,0.22)',
+  },
+  {
+    id: 'verizon',
+    badge: 'Previous Role',
+    badgeColor: '#4f46e5',
+    badgeBg: 'rgba(79,70,229,0.08)',
     company: 'Verizon',
     title: 'Generative AI Engineer',
-    period: 'Nov 2025 – Present',
+    period: 'Nov 2025 – May 2026',
     location: 'Irving, Texas · Hybrid',
     logo: 'V',
     logoColor: '#dc2626',
     logoBg: 'rgba(220,38,38,0.08)',
-    description: 'Building production-grade GenAI systems for enterprise telecom operations, driving latency reduction and accuracy improvements across real-time AI applications.',
+    description: 'Built production-grade GenAI systems for enterprise telecom operations, driving latency reduction and accuracy improvements across real-time AI applications.',
     metrics: [
       { value: '27%', label: 'Latency Reduction', color: '#4f46e5', icon: '⚡' },
       { value: '31%', label: 'Accuracy Gain', color: '#0891b2', icon: '🎯' },
@@ -32,7 +60,7 @@ const experiences = [
   },
   {
     id: 'molina',
-    badge: 'Previous Role',
+    badge: 'Earlier Experience',
     badgeColor: '#7c3aed',
     badgeBg: 'rgba(124,58,237,0.08)',
     company: 'Molina Healthcare',
@@ -261,7 +289,7 @@ export default function Experience() {
             Work <span className="gradient-text">Experience</span>
           </h2>
           <p style={{ color: '#94a3b8', fontSize: 15, marginTop: 10 }}>
-            5+ years building AI across telecom, healthcare, and fintech
+            5+ years building AI across healthcare, telecom, and fintech
           </p>
         </motion.div>
 
