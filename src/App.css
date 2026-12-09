@@ -96,10 +96,14 @@ a { color: var(--ink); }
 }
 .hero-role { color: var(--teal); font-weight: 600; margin-bottom: 18px; }
 .hero h1 {
-  font-size: clamp(2.4rem, 4.6vw, 3.9rem); line-height: 1.03; letter-spacing: -0.035em;
-  font-weight: 700; font-variation-settings: 'wdth' 88; max-width: 15ch;
+  font-size: clamp(2.9rem, 6.2vw, 5.2rem); line-height: 0.98; letter-spacing: -0.04em;
+  font-weight: 800; font-variation-settings: 'wdth' 85;
 }
-.lede { margin-top: 26px; font-size: 19px; color: var(--slate); max-width: 52ch; }
+.hero-statement {
+  margin-top: 18px; font: 600 clamp(1.35rem, 2.3vw, 1.75rem)/1.25 var(--display);
+  letter-spacing: -0.015em; max-width: 24ch; color: var(--ink);
+}
+.lede { margin-top: 20px; font-size: 19px; color: var(--slate); max-width: 52ch; }
 .actions { display: flex; gap: 14px; margin-top: 34px; flex-wrap: wrap; }
 .btn { display: inline-block; padding: 13px 22px; border-radius: 6px; font-weight: 600; font-size: 16px; text-decoration: none; }
 .btn-primary { background: var(--btn); color: var(--on-ink); border: 0; cursor: pointer; }
@@ -216,6 +220,32 @@ a { color: var(--ink); }
 .contact-email { display: inline-block; margin-top: 26px; font: 700 clamp(1.4rem, 3.6vw, 2.4rem)/1.1 var(--display); color: var(--iris); letter-spacing: -0.02em; word-break: break-word; }
 .contact-links { list-style: none; padding: 0; margin-top: 26px; display: flex; gap: 26px; flex-wrap: wrap; }
 
+/* Masthead: a solid navy band so the name and pitch stand out */
+.masthead {
+  background: #10243a;
+  --ink: #f3f7fa; --slate: #a9bccb; --rule: #2b4762; --paper: #183451; --soft: #1d3b5a;
+  --btn: #ffffff; --btn-hover: #dfe8ef; --on-ink: #10243a; --teal: #6ad9c0;
+  color: var(--ink);
+  padding-bottom: 32px;
+}
+:root[data-theme='dark'] .masthead { background: #08111a; --paper: #12212f; --soft: #182a3b; --rule: #22364a; border-bottom: 1px solid #22364a; }
+.masthead .demo {
+  --ink: #10243a; --slate: #4a5b6c; --rule: #cfd8dc; --paper: #ffffff; --soft: #f1f4f6;
+  --btn: #10243a; --btn-hover: #1d3a59; --on-ink: #ffffff; --teal: #0e7c6b;
+  color: var(--ink);
+}
+:root[data-theme='dark'] .masthead .demo {
+  --ink: #e6edf3; --slate: #9db0c1; --rule: #26394c; --paper: #13212f; --soft: #182a3b;
+  --btn: #e6edf3; --btn-hover: #c7d4df; --on-ink: #0d1824; --teal: #3cc3a6;
+}
+.masthead a, .masthead .wordmark { color: var(--ink); }
+.masthead .btn-primary, .masthead a.btn-primary { color: var(--on-ink); }
+.masthead .topbar nav a { color: var(--slate); }
+.masthead .topbar nav a:hover { color: var(--ink); }
+.masthead .btn-quiet:hover { background: rgba(255, 255, 255, 0.08); }
+.masthead .demo .btn-quiet:hover { background: var(--soft); }
+.masthead .hero { padding-bottom: 56px; }
+
 /* Top bar tools */
 .tools { display: flex; gap: 8px; align-items: center; }
 .tool-btn {
@@ -235,8 +265,7 @@ kbd { font: 600 12px/1 var(--body); padding: 3px 6px; border-radius: 4px; backgr
   display: grid; gap: 16px; min-width: 0;
 }
 .demo-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.demo-title { font-size: 1.15rem; letter-spacing: -0.01em; }
-.demo-badge { font-size: 12px; font-weight: 600; color: var(--ochre); }
+.demo-title { font-size: 1.2rem; letter-spacing: -0.01em; line-height: 1.25; }
 .demo-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 .demo-step {
   width: 100%; min-height: 40px; padding: 6px 4px; font: 600 13px/1.15 var(--body); cursor: pointer;
@@ -246,6 +275,7 @@ kbd { font: 600 12px/1 var(--body); padding: 3px 6px; border-radius: 4px; backgr
 .demo-step.step-data.is-current, .demo-step.step-data.is-done { border: 2px solid var(--teal); color: var(--teal); border-radius: 20px; }
 .demo-step.step-code.is-current, .demo-step.step-code.is-done { border-left: 5px solid var(--ochre); color: var(--ochre); }
 .demo-step.step-model.is-current, .demo-step.step-model.is-done { background: var(--iris); border-color: var(--iris); color: #fff; }
+.demo-step.step-data.is-current, .demo-step.step-data.is-done { border-radius: 10px; }
 .demo-step.is-done { opacity: 0.6; }
 .demo-step.is-current { opacity: 1; box-shadow: 0 0 0 3px var(--soft); }
 .demo-panel { min-height: 236px; animation: panel-in 0.3s ease-out; }
@@ -274,6 +304,24 @@ kbd { font: 600 12px/1 var(--body); padding: 3px 6px; border-radius: 4px; backgr
 .btn-small { padding: 9px 16px; font-size: 14px; }
 .btn:disabled { opacity: 0.5; cursor: default; }
 .demo-count { margin-left: auto; font-size: 13px; color: var(--slate); }
+
+.demo-head { display: grid; gap: 8px; }
+.demo-intro { font-size: 14.5px; color: var(--slate); max-width: 60ch; }
+.demo-intro strong { color: var(--ink); }
+.demo-key { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--slate); }
+.demo-key li { display: flex; align-items: center; gap: 6px; }
+.demo-key span { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.key-phi { background: var(--mark-phi); border: 1px solid #e5a768; }
+.key-tok { background: var(--mark-tok); border: 1px solid var(--iris); }
+.key-model { background: var(--iris); }
+.key-code { background: var(--paper); border: 1px solid var(--rule); border-left: 4px solid var(--ochre); }
+.demo-progress { height: 4px; background: var(--soft); border-radius: 4px; overflow: hidden; }
+.demo-progress span { display: block; height: 100%; background: var(--teal); transition: width 0.4s ease; }
+.demo-step { display: grid; gap: 2px; justify-items: center; padding: 8px 4px; min-height: 64px; }
+.demo-step-num { font-size: 11px; font-weight: 700; opacity: 0.7; }
+.demo-step-label { font-size: 13px; font-weight: 700; }
+.demo-step-sub { font-size: 11px; font-weight: 500; opacity: 0.85; }
+.demo-caption strong { color: var(--ink); }
 
 /* Skills filter */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: -24px 0 20px; }
@@ -315,8 +363,12 @@ section:focus { outline: none; }
   .topbar { position: relative; }
   .tool-btn:not(.icon) { display: none; }
   .demo { padding: 16px 14px; }
-  .demo-steps { grid-template-columns: repeat(5, minmax(56px, 1fr)); overflow-x: auto; }
-  .demo-step { font-size: 12px; }
+  .demo-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .demo-step { min-height: 56px; padding: 6px 2px; }
+  .demo-step-label { font-size: 11px; }
+  .demo-step-sub { display: none; }
+  .hero h1 { font-size: 2.45rem; }
+  .hero-statement { font-size: 1.25rem; }
   .demo-count { margin-left: 0; width: 100%; }
   .topbar { flex-direction: column; gap: 10px; }
   .topbar nav { gap: 18px; }

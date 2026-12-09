@@ -68,14 +68,12 @@ function Hero({ runSignal }) {
     <section id="top" className="hero" tabIndex={-1}>
       <div className="hero-text">
         <p className="hero-role">{profile.role} at {profile.company}</p>
-        <h1>I build LLM systems that healthcare teams can check and trust.</h1>
+        <h1>{profile.name}</h1>
+        <p className="hero-statement">I build LLM systems that healthcare teams can check and trust.</p>
         <p className="lede">
-          Five years of production AI, data and ML work across healthcare, telecom and fintech.
+          5+ years of production AI, data and ML work across healthcare, telecom and fintech.
           Today I build LLM services for healthcare revenue recovery, from GPU model serving with
           vLLM to PHI-safe pipelines on Azure AI Foundry.
-        </p>
-        <p className="lede-small">
-          Try the pipeline: it masks patient data, lets the model read, and lets plain code decide.
         </p>
         <div className="actions">
           <a className="btn btn-primary" href="#systems">See what I've built</a>
@@ -290,9 +288,11 @@ export default function App() {
   return (
     <>
       <a className="skip" href="#systems">Skip to systems</a>
-      <Header onPalette={() => setPaletteOpen(true)} theme={theme} onTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))} />
-      <main>
+      <div className="masthead">
+        <Header onPalette={() => setPaletteOpen(true)} theme={theme} onTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))} />
         <Hero runSignal={runSignal} />
+      </div>
+      <main>
         <Systems />
         <Principles />
         <Experience />

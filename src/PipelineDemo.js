@@ -12,11 +12,11 @@ const PHI = [
 ];
 
 const STEPS = [
-  { kind: 'data', label: 'Input' },
-  { kind: 'code', label: 'Protect' },
-  { kind: 'model', label: 'LLM reads' },
-  { kind: 'code', label: 'Python decides' },
-  { kind: 'data', label: 'Output' },
+  { kind: 'data', label: 'Input', sub: 'Raw note' },
+  { kind: 'code', label: 'Protect', sub: 'Hide patient data' },
+  { kind: 'model', label: 'LLM reads', sub: 'Pull out events' },
+  { kind: 'code', label: 'Python decides', sub: 'Apply the rules' },
+  { kind: 'data', label: 'Output', sub: 'Recommendation' },
 ];
 
 const EVENTS = [
@@ -70,7 +70,7 @@ function Panel({ step }) {
   if (step === 0) {
     return (
       <>
-        <p className="demo-caption">A synthetic case note arrives. Highlighted text is patient data that must never reach the model.</p>
+        <p className="demo-caption"><strong>What's happening:</strong> a case note arrives. The orange text is patient data that must never reach the AI model.</p>
         <Note masked={false} />
       </>
     );
@@ -78,7 +78,7 @@ function Panel({ step }) {
   if (step === 1) {
     return (
       <>
-        <p className="demo-caption">De-identification swaps each identifier for a token. The lookup table stays on our side.</p>
+        <p className="demo-caption"><strong>What's happening:</strong> each piece of patient data is swapped for a safe placeholder (purple). The real values stay in a private table.</p>
         <Note masked />
         <table className="demo-map">
           <caption>Kept locally, never sent</caption>
@@ -94,7 +94,7 @@ function Panel({ step }) {
   if (step === 2) {
     return (
       <>
-        <p className="demo-caption">The LLM only reads the masked text and returns structured events. It does no math and makes no decision.</p>
+        <p className="demo-caption"><strong>What's happening:</strong> the AI model reads only the masked note and lists what happened, as data. It does no math and makes no decision.</p>
         <pre className="demo-code" aria-label="Model output">{JSON.stringify({ events: EVENTS }, null, 2)}</pre>
       </>
     );
@@ -102,7 +102,7 @@ function Panel({ step }) {
   if (step === 3) {
     return (
       <>
-        <p className="demo-caption">Plain Python applies the business rules, so every recommendation can be traced.</p>
+        <p className="demo-caption"><strong>What's happening:</strong> ordinary Python code counts the days and applies the business rule, so every decision can be checked.</p>
         <pre className="demo-code" aria-label="Rule evaluation">
 {`days_open    = ${OPEN_DAYS}     # 2026-03-14 → 2026-07-20
 days_silent  = ${SILENT_DAYS}     # since records were sent
@@ -119,7 +119,7 @@ else:
   }
   return (
     <>
-      <p className="demo-caption">Real values are restored for the analyst. The recommendation ships with its evidence.</p>
+      <p className="demo-caption"><strong>Result:</strong> the real values come back for the analyst, along with the recommendation and the evidence behind it.</p>
       <div className="demo-result">
         <p className="demo-who"><strong>Jane Doe</strong> · member ID BRH-448213</p>
         <ol className="demo-timeline">
@@ -156,9 +156,19 @@ export default function PipelineDemo({ runSignal }) {
   return (
     <section className="demo" aria-label="Interactive pipeline demo" id="demo">
       <div className="demo-head">
-        <h2 className="demo-title">Run a case through the pipeline</h2>
-        <span className="demo-badge">Synthetic data</span>
+        <h2 className="demo-title">Try it: how my AI pipeline handles a patient record</h2>
+        <p className="demo-intro">
+          This mirrors a system I run in production, using made-up data. Press <strong>Run</strong> to watch all
+          five steps (about 8 seconds), or click any step to look at it.
+        </p>
+        <ul className="demo-key" aria-label="Colour key">
+          <li><span className="key-phi" aria-hidden="true" />Patient data</li>
+          <li><span className="key-tok" aria-hidden="true" />Safe placeholder</li>
+          <li><span className="key-model" aria-hidden="true" />AI model step</li>
+          <li><span className="key-code" aria-hidden="true" />Plain code step</li>
+        </ul>
       </div>
+      <div className="demo-progress" aria-hidden="true"><span style={{ width: `${(step / (STEPS.length - 1)) * 100}%` }} /></div>
       <ol className="demo-steps">
         {STEPS.map((s, i) => (
           <li key={s.label}>
@@ -168,7 +178,9 @@ export default function PipelineDemo({ runSignal }) {
               aria-current={i === step ? 'step' : undefined}
               onClick={() => { setPlaying(false); setStep(i); }}
             >
-              {s.label}
+              <span className="demo-step-num">{i + 1}</span>
+              <span className="demo-step-label">{s.label}</span>
+              <span className="demo-step-sub">{s.sub}</span>
             </button>
           </li>
         ))}
@@ -178,12 +190,12 @@ export default function PipelineDemo({ runSignal }) {
       </div>
       <div className="demo-controls">
         <button type="button" className="btn btn-primary btn-small" onClick={run} disabled={playing}>
-          {playing ? 'Running…' : step === STEPS.length - 1 ? 'Run again' : 'Run pipeline'}
+          {playing ? 'Running…' : step === STEPS.length - 1 ? '↻ Run again' : '▶ Run'}
         </button>
         <button type="button" className="btn btn-quiet btn-small" onClick={() => { setPlaying(false); setStep((s) => Math.min(s + 1, STEPS.length - 1)); }} disabled={step === STEPS.length - 1}>
           Next step
         </button>
-        <span className="demo-count">Step {step + 1} of {STEPS.length}</span>
+        <span className="demo-count">Step {step + 1} of {STEPS.length} · Made-up data</span>
       </div>
     </section>
   );
