@@ -217,7 +217,7 @@ export const jobs = [
 ];
 
 export const skills = [
-  ['Generative AI & LLMs', 'Azure OpenAI / Azure AI Foundry, OpenAI API, Hugging Face, LangChain, LLM Agents, RAG, Prompt Engineering, Embeddings, Vector Search, LLM Evaluation, Fine-tuning (LoRA/PEFT), Guardrails'],
+  ['Generative AI & LLMs', 'Azure OpenAI / Azure AI Foundry, OpenAI API, Hugging Face, LangChain, LlamaIndex, LLM Agents, RAG, Prompt Engineering, Embeddings, Vector Search, LLM Evaluation, Fine-tuning (LoRA, QLoRA, PEFT), Guardrails'],
   ['LLM Serving & APIs', 'vLLM, Ollama, GPU model serving, FastAPI, REST APIs, SSE streaming'],
   ['Machine Learning', 'PyTorch, TensorFlow, Keras, NLP, Predictive Modeling, Feature Engineering, Model Evaluation'],
   ['Programming', 'Python (Pandas, NumPy), SQL, JavaScript, TypeScript, React'],

@@ -1,9 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import './App.css';
+import AiScene from './AiScene';
 import { profile, highlights, projects, showcase, verizonProjects, verizonShowcase, jobs, skills, education, certifications } from './resume';
 
 const RESUME = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent('https://sathvika-portfolio-ten.vercel.app/Sathvika-K-Resume.docx');
 const KIND = { data: 'Data', llm: 'LLM', code: 'Deterministic code', guard: 'Safety check', out: 'Output' };
+
+function EmailActions({ dark }) {
+  return (
+    <a className={`btn${dark ? ' light' : ' ghost'}`} href={`https://mail.google.com/mail/?view=cm&fs=1&to=${profile.email}`} target="_blank" rel="noreferrer">Email me</a>
+  );
+}
 
 function Header() {
   return (
@@ -14,6 +21,7 @@ function Header() {
           <a href="#work">Work</a>
           <a href="#experience">Experience</a>
           <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
           <a className="btn sm" href={RESUME} target="_blank" rel="noreferrer">Resume</a>
         </nav>
       </div>
@@ -24,18 +32,21 @@ function Header() {
 function Hero() {
   return (
     <section id="home" className="hero wrap">
+      <div className="hero-grid">
+      <div>
       <h1>Sathvika K</h1>
       <p className="role big">Generative AI Engineer</p>
       <p className="intro">{profile.intro}</p>
       <div className="cta">
         <a className="btn" href="#work">See the work</a>
         <a className="btn ghost" href={RESUME} target="_blank" rel="noreferrer">Resume</a>
-        <a className="text" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-        <a className="text" href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
       </div>
       <ul className="focus" aria-label="What I build">
-        {['LLM agents', 'RAG systems', 'Enterprise chatbots', 'LLM serving with vLLM', 'PHI-safe pipelines', 'Document intelligence', 'ML & NLP models'].map((t) => <li key={t}>{t}</li>)}
+        {['LLM agents', 'RAG systems', 'Enterprise chatbots', 'LangChain & LlamaIndex', 'Fine-tuning (LoRA, QLoRA)', 'LLM serving with vLLM', 'Document intelligence', 'ML & NLP models', 'MLOps & CI/CD'].map((t) => <li key={t}>{t}</li>)}
       </ul>
+      </div>
+      <AiScene />
+      </div>
       <ul className="stats">
         {highlights.map(([n, l]) => <li key={l}><strong>{n}</strong><span>{l}</span></li>)}
       </ul>
@@ -165,12 +176,11 @@ function Skills() {
 
 function Footer() {
   return (
-    <footer className="foot">
+    <footer id="contact" className="foot">
       <div className="wrap">
         <h2>Open to AI engineering roles.</h2>
         <div className="cta">
-          <a className="btn light" href={`mailto:${profile.email}`}>Email me</a>
-          <a className="text" href={RESUME} target="_blank" rel="noreferrer">Resume</a>
+          <EmailActions dark />
           <a className="text" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
           <a className="text" href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
         </div>
