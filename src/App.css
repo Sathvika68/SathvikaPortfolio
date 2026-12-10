@@ -222,3 +222,12 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.12; letter-spacing:
 .btn, .copy, .text, .top nav a { transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.1s; }
 .btn:active, .copy:active { transform: translateY(1px); }
 @media (max-width: 640px) { .cta .btn { flex: 1 1 auto; text-align: center; } }
+
+/* Every button swaps colors on hover; in a pair, the other one swaps too */
+.btn { transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s; }
+.btn:not(.ghost):not(.light):hover { background: #fff; color: var(--ink) !important; border-color: var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: #fff !important; border-color: var(--ink); }
+.cta:has(.btn.ghost:hover) .btn:not(.ghost):not(.light) { background: #fff; color: var(--ink) !important; border-color: var(--ink); }
+.btn.light:hover { background: transparent; color: #fff !important; border-color: #fff; }
+.foot .text:hover, .top nav a:not(.btn):hover { color: var(--accent); }
+.foot .text:hover { color: #fff; }
