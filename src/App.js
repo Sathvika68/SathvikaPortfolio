@@ -1,307 +1,196 @@
+import { useEffect, useRef, useState } from 'react';
 import './App.css';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { profile, systems, principles, roles, skills, education, certifications } from './data';
-import PipelineDemo from './PipelineDemo';
-import CommandPalette from './CommandPalette';
+import { profile, highlights, projects, showcase, verizonProjects, verizonShowcase, jobs, skills, education, certifications } from './resume';
 
-const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || '');
-const PALETTE_KEY = isMac ? '⌘K' : 'Ctrl K';
+const RESUME = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent('https://sathvika-portfolio-ten.vercel.app/Sathvika-K-Resume.docx');
+const KIND = { data: 'Data', llm: 'LLM', code: 'Deterministic code', guard: 'Safety check', out: 'Output' };
 
-function readTheme() {
-  try {
-    const saved = window.localStorage.getItem('theme');
-    if (saved === 'light' || saved === 'dark') return saved;
-  } catch (e) { /* storage unavailable */ }
-  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
-
-const KIND_LABEL = { data: 'Data', model: 'LLM step', code: 'Python or service' };
-
-function Legend() {
+function Header() {
   return (
-    <ul className="legend" aria-label="Diagram key">
-      {Object.entries(KIND_LABEL).map(([k, v]) => (
-        <li key={k}><span className={`swatch swatch-${k}`} aria-hidden="true" />{v}</li>
-      ))}
-    </ul>
-  );
-}
-
-function Flow({ steps, vertical = false, animate = false }) {
-  return (
-    <ol className={`flow ${vertical ? 'flow-vertical' : ''} ${animate ? 'flow-animate' : ''}`}>
-      {steps.map((s, i) => (
-        <li key={i} className={`step step-${s.kind}`} style={{ '--i': i }}>
-          <span className="step-kind">{KIND_LABEL[s.kind]}</span>
-          <span className="step-label">{s.label}</span>
-          {s.note && <span className="step-note">{s.note}</span>}
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-function Header({ onPalette, theme, onTheme }) {
-  return (
-    <header className="topbar">
-      <a href="#top" className="wordmark">{profile.name}</a>
-      <nav aria-label="Sections">
-        <a href="#systems">Systems</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div className="tools">
-        <button type="button" className="tool-btn" onClick={onPalette} aria-label={`Open command menu (${PALETTE_KEY})`}>
-          <span>Jump to</span><kbd>{PALETTE_KEY}</kbd>
-        </button>
-        <button type="button" className="tool-btn icon" onClick={onTheme} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>
-          {theme === 'dark' ? '☀' : '☾'}
-        </button>
+    <header className="top">
+      <div className="wrap top-in">
+        <a href="#home" className="mark">Sathvika K</a>
+        <nav aria-label="Sections">
+          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+          <a className="btn sm" href={RESUME} target="_blank" rel="noreferrer">Resume</a>
+        </nav>
       </div>
     </header>
   );
 }
 
-function Hero({ runSignal }) {
+function Hero() {
   return (
-    <section id="top" className="hero" tabIndex={-1}>
-      <div className="hero-text">
-        <p className="hero-role">{profile.role} at {profile.company}</p>
-        <h1>{profile.name}</h1>
-        <p className="hero-statement">I build LLM systems that healthcare teams can check and trust.</p>
-        <p className="lede">
-          5+ years of production AI, data and ML work across healthcare, telecom and fintech.
-          Today I build LLM services for healthcare revenue recovery, from GPU model serving with
-          vLLM to PHI-safe pipelines on Azure AI Foundry.
-        </p>
-        <div className="actions">
-          <a className="btn btn-primary" href="#systems">See what I've built</a>
-          <a className="btn btn-quiet" href={`mailto:${profile.email}`}>Email me</a>
+    <section id="home" className="hero wrap">
+      <h1>Sathvika K</h1>
+      <p className="role big">Generative AI Engineer</p>
+      <p className="intro">{profile.intro}</p>
+      <div className="cta">
+        <a className="btn" href="#work">See the work</a>
+        <a className="btn ghost" href={RESUME} target="_blank" rel="noreferrer">Resume</a>
+        <a className="text" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+        <a className="text" href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+      <ul className="focus" aria-label="What I build">
+        {['LLM agents', 'RAG systems', 'Enterprise chatbots', 'LLM serving with vLLM', 'PHI-safe pipelines', 'Document intelligence', 'ML & NLP models'].map((t) => <li key={t}>{t}</li>)}
+      </ul>
+      <ul className="stats">
+        {highlights.map(([n, l]) => <li key={l}><strong>{n}</strong><span>{l}</span></li>)}
+      </ul>
+    </section>
+  );
+}
+
+function Pipeline({ steps }) {
+  const [i, setI] = useState(0);
+  const [auto, setAuto] = useState(true);
+  const [visible, setVisible] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) { setVisible(true); return undefined; }
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.4 });
+    if (ref.current) io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!auto || !visible || reduce) return undefined;
+    const t = setInterval(() => setI((x) => (x + 1) % steps.length), 2200);
+    return () => clearInterval(t);
+  }, [auto, visible, steps.length]);
+
+  const pick = (n) => { setAuto(false); setI(n); };
+
+  return (
+    <div className="panel" ref={ref}>
+      <div className="panel-head">
+        <span>How it works</span>
+        <button type="button" onClick={() => setAuto(!auto)} aria-pressed={auto}>{auto ? 'Pause' : 'Play'}</button>
+      </div>
+      <ol className="pipe">
+        {steps.map(([kind, label, detail], n) => (
+          <li key={label} className={`k-${kind}${n === i ? ' on' : ''}${n < i ? ' done' : ''}`}>
+            <button type="button" onClick={() => pick(n)} aria-expanded={n === i}>
+              <span className="dot" aria-hidden="true" />
+              <span className="lbl">{label}</span>
+              <span className="kind">{KIND[kind]}</span>
+            </button>
+            {n === i && <p className="detail">{detail}</p>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function Show({ p, s, n }) {
+  return (
+    <article className={`show wrap${n % 2 ? ' flip' : ''}`}>
+      <div className="show-text">
+        <span className="where-tag">{p.where}</span>
+        <h3>{p.name}</h3>
+        <p className="summary">{s.summary}</p>
+        <div className="metric"><strong>{s.metric[0]}</strong><span>{s.metric[1]}</span></div>
+        <ul className="plain">{p.points.map((t) => <li key={t}>{t}</li>)}</ul>
+        <ul className="tags">{p.tech.map((t) => <li key={t}>{t}</li>)}</ul>
+      </div>
+      <Pipeline steps={s.steps} />
+    </article>
+  );
+}
+
+function Work() {
+  const all = [...projects.map((p) => [p, showcase[p.name]]), ...verizonProjects.map((p) => [p, verizonShowcase[p.name]])];
+  return (
+    <section id="work" className="work">
+      <div className="wrap">
+        <p className="eyebrow">Selected work</p>
+        <h2>Production AI systems I have built</h2>
+        <p className="lead">Four projects at ERISA Recovery and two at Verizon. The code belongs to the companies, so instead of code, each one shows how the system works. Click any step to see what it does.</p>
+        <div className="legend">
+          {Object.entries(KIND).map(([k, v]) => <span key={k} className={`k-${k}`}><i />{v}</span>)}
         </div>
       </div>
-      <PipelineDemo runSignal={runSignal} />
-    </section>
-  );
-}
-
-function Systems() {
-  return (
-    <section id="systems" className="band" tabIndex={-1}>
-      <div className="band-head">
-        <h2>Systems in production</h2>
-        <p>Each diagram shows where the model works and where plain code takes over.</p>
-        <Legend />
-      </div>
-      {systems.map((sys) => (
-        <article key={sys.id} className="system">
-          <div className="system-copy">
-            <h3>{sys.name}</h3>
-            <p className="system-summary">{sys.summary}</p>
-            <p className="result"><strong>{sys.result.figure}</strong> {sys.result.text}</p>
-            <ul className="points">{sys.points.map((p, i) => <li key={i}>{p}</li>)}</ul>
-            <p className="stack">{sys.stack.join(', ')}</p>
-          </div>
-          <Flow steps={sys.steps} />
-        </article>
-      ))}
-      <p className="footnote">Built in a professional setting, so the code is private. I'm happy to walk through any of these in an interview.</p>
-    </section>
-  );
-}
-
-function Principles() {
-  return (
-    <section className="principles" aria-labelledby="how">
-      <div className="inner">
-      <h2 id="how">How I work</h2>
-      <div className="principle-row">
-        {principles.map((p) => (
-          <div key={p.title} className="principle">
-            <h3>{p.title}</h3>
-            <p>{p.text}</p>
-          </div>
-        ))}
-      </div>
-      </div>
+      {all.map(([p, s], n) => <Show key={p.name} p={p} s={s} n={n} />)}
     </section>
   );
 }
 
 function Experience() {
-  const [open, setOpen] = useState(roles[0].company);
   return (
-    <section id="experience" className="band" tabIndex={-1}>
-      <div className="band-head">
-        <h2>Experience</h2>
-        <p>Most recent first. Select a role to see what I did there.</p>
-      </div>
-      <ol className="timeline">
-        {roles.map((r) => {
-          const isOpen = open === r.company;
-          const id = `role-${r.company.replace(/\W+/g, '-')}`;
-          return (
-            <li key={r.company} className={`role ${isOpen ? 'is-open' : ''}`}>
-              <span className="dates">{r.dates}</span>
-              <div className="role-body">
-                <button
-                  className="role-toggle"
-                  aria-expanded={isOpen}
-                  aria-controls={id}
-                  onClick={() => setOpen(isOpen ? null : r.company)}
-                >
-                  <span className="role-title">{r.title}, {r.company}</span>
-                  <span className="role-meta">{r.sector}, {r.place}</span>
-                </button>
-                <ul id={id} className="role-points" hidden={!isOpen}>
-                  {r.points.map((p, i) => <li key={i}>{p}</li>)}
-                </ul>
-              </div>
-            </li>
-          );
-        })}
+    <section id="experience" className="wrap block">
+      <p className="eyebrow">Experience</p>
+      <h2>Where I have built it</h2>
+      <ol className="jobs">
+        {jobs.map((j) => (
+          <li key={j.company}>
+            <div className="job-head">
+              <h3>{j.company}</h3>
+              <span>{j.role} · {j.dates}</span>
+            </div>
+            <p>{j.points[0]}</p>
+          </li>
+        ))}
       </ol>
+      <p className="more-line">Full details are in the <a href={RESUME} target="_blank" rel="noreferrer">resume</a>.</p>
     </section>
   );
 }
-
-const EMPLOYERS = ['ERISA Recovery', 'Verizon', 'Molina Healthcare', 'PayPal'];
 
 function Skills() {
-  const [filter, setFilter] = useState('All');
-  const shown = skills.filter((s) => filter === 'All' || s.used.includes(filter) || s.used === 'Across roles');
   return (
-    <section id="skills" className="band" tabIndex={-1}>
-      <div className="band-head">
-        <h2>Skills, and where I used them</h2>
-        <p>Pick an employer to see the tools I used there.</p>
+    <section id="skills" className="wrap block">
+      <p className="eyebrow">Skills</p>
+      <h2>Tools I use</h2>
+      <div className="skill-grid">
+        {skills.map(([k, v]) => <div key={k}><h3>{k}</h3><p>{v}</p></div>)}
       </div>
-      <div className="filters" role="group" aria-label="Filter skills by employer">
-        {['All', ...EMPLOYERS].map((f) => (
-          <button key={f} type="button" className={`filter ${filter === f ? 'is-on' : ''}`} aria-pressed={filter === f} onClick={() => setFilter(f)}>
-            {f}
-          </button>
-        ))}
-      </div>
-      <table className="skills">
-        <thead>
-          <tr><th scope="col">Area</th><th scope="col">Tools and methods</th><th scope="col">Used at</th></tr>
-        </thead>
-        <tbody>
-          {shown.map((s) => (
-            <tr key={s.area}>
-              <th scope="row">{s.area}</th>
-              <td><ul className="chips">{s.items.map((it) => <li key={it}>{it}</li>)}</ul></td>
-              <td className="used">{s.used}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </section>
-  );
-}
-
-function Credentials() {
-  return (
-    <section className="band credentials">
-      <div>
-        <h2>Education</h2>
-        <ul className="plain">
-          {education.map((e) => (
-            <li key={e.degree}><strong>{e.degree}</strong><span>{e.school}</span><span className="muted">{e.when}</span></li>
-          ))}
-        </ul>
-      </div>
-      <div>
-        <h2>Certifications</h2>
-        <ul className="plain">{certifications.map((c) => <li key={c}>{c}</li>)}</ul>
+      <div className="edu-row">
+        <div>
+          <p className="eyebrow">Education</p>
+          {education.map(([s, d, y]) => <p key={s} className="edu"><strong>{s}</strong><span>{d}, {y}</span></p>)}
+        </div>
+        <div>
+          <p className="eyebrow">Certifications</p>
+          {certifications.map((c) => <p key={c} className="edu"><span>{c}</span></p>)}
+        </div>
       </div>
     </section>
   );
 }
 
-function Contact() {
+function Footer() {
   return (
-    <footer id="contact" className="contact" tabIndex={-1}>
-      <div className="inner">
-      <h2>Building something with LLMs?</h2>
-      <p>Happy to talk about LLM systems and healthcare AI. Email is the fastest way to reach me.</p>
-      <a className="contact-email" href={`mailto:${profile.email}`}>{profile.email}</a>
-      <ul className="contact-links">
-        <li><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>
-        <li><a href={profile.github} target="_blank" rel="noreferrer">GitHub</a></li>
-        <li className="muted">{profile.location}</li>
-      </ul>
+    <footer className="foot">
+      <div className="wrap">
+        <h2>Open to AI engineering roles.</h2>
+        <div className="cta">
+          <a className="btn light" href={`mailto:${profile.email}`}>Email me</a>
+          <a className="text" href={RESUME} target="_blank" rel="noreferrer">Resume</a>
+          <a className="text" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+          <a className="text" href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
+        </div>
       </div>
     </footer>
   );
 }
 
 export default function App() {
-  const [paletteOpen, setPaletteOpen] = useState(false);
-  const [theme, setTheme] = useState(readTheme);
-  const [runSignal, setRunSignal] = useState(0);
-  const [toast, setToast] = useState('');
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    try { window.localStorage.setItem('theme', theme); } catch (e) { /* storage unavailable */ }
-  }, [theme]);
-
-  useEffect(() => {
-    const onKey = (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setPaletteOpen((o) => !o);
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
-
-  useEffect(() => {
-    if (!toast) return undefined;
-    const t = setTimeout(() => setToast(''), 2200);
-    return () => clearTimeout(t);
-  }, [toast]);
-
-  const go = useCallback((id) => {
-    const el = document.getElementById(id);
-    if (el) { el.scrollIntoView({ block: 'start' }); el.focus({ preventScroll: true }); }
-  }, []);
-
-  const commands = useMemo(() => [
-    { id: 'demo', label: 'Run the pipeline demo', keywords: 'phi llm try', run: () => { go('top'); setRunSignal((n) => n + 1); } },
-    { id: 'systems', label: 'Go to systems in production', keywords: 'projects work', run: () => go('systems') },
-    { id: 'experience', label: 'Go to experience', keywords: 'jobs roles erisa verizon molina paypal', run: () => go('experience') },
-    { id: 'skills', label: 'Go to skills', keywords: 'tools stack', run: () => go('skills') },
-    { id: 'contact', label: 'Go to contact', run: () => go('contact') },
-    { id: 'email', label: 'Copy email address', keywords: 'mail contact', hint: profile.email, run: () => {
-      if (navigator.clipboard) navigator.clipboard.writeText(profile.email).then(() => setToast('Email copied'), () => setToast(profile.email));
-      else setToast(profile.email);
-    } },
-    { id: 'github', label: 'Open GitHub', keywords: 'code repos', run: () => window.open(profile.github, '_blank', 'noopener') },
-    { id: 'linkedin', label: 'Open LinkedIn', keywords: 'profile', run: () => window.open(profile.linkedin, '_blank', 'noopener') },
-    { id: 'theme', label: 'Switch light or dark theme', keywords: 'dark mode color', run: () => setTheme((t) => (t === 'dark' ? 'light' : 'dark')) },
-  ], [go]);
-
+  useEffect(() => { document.documentElement.removeAttribute('data-theme'); }, []);
   return (
     <>
-      <a className="skip" href="#systems">Skip to systems</a>
-      <div className="masthead">
-        <Header onPalette={() => setPaletteOpen(true)} theme={theme} onTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))} />
-        <Hero runSignal={runSignal} />
-      </div>
+      <Header />
       <main>
-        <Systems />
-        <Principles />
+        <Hero />
+        <Work />
         <Experience />
         <Skills />
-        <Credentials />
       </main>
-      <Contact />
-      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} commands={commands} />
-      <div className="toast" role="status" aria-live="polite">{toast}</div>
+      <Footer />
     </>
   );
 }
