@@ -27,7 +27,7 @@ export const highlights = [
 ];
 
 export const showcase = {
-  'AI Backlog Triage & Recommendation Engine': {
+  'LLM-Powered Aged Pipeline Analyzer': {
     summary: 'Recommends whether to close, reassign or follow up on every record open 90+ days. The LLM reads the notes; Python makes the call.',
     metric: ['30,000+', 'historical records used to validate it'],
     steps: [
@@ -100,7 +100,7 @@ export const verizonShowcase = {
 
 export const projects = [
   {
-    name: 'AI Backlog Triage & Recommendation Engine',
+    name: 'LLM-Powered Aged Pipeline Analyzer',
     where: 'ERISA Recovery',
     flow: ['SQL Server: records open 90+ days', 'LLM reads the case notes', 'Python applies calculations and decision rules', 'Close / reassign / follow-up recommendation', 'Daily leadership report'],
     points: [
