@@ -3,7 +3,7 @@ import './App.css';
 import AiScene from './AiScene';
 import { profile, highlights, projects, showcase, verizonProjects, verizonShowcase, jobs, skills, education, certifications } from './resume';
 
-const RESUME = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent('https://sathvika-portfolio-ten.vercel.app/Sathvika-K-Resume.docx');
+const RESUME = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent('https://sathvika-k.vercel.app/Sathvika-K-Resume.docx');
 const KIND = { data: 'Data', llm: 'LLM', ml: 'ML model', code: 'Deterministic code', guard: 'Safety check', out: 'Output' };
 
 function EmailActions({ dark }) {
