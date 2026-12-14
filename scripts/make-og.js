@@ -15,7 +15,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
   <rect width="${W}" height="${H}" fill="#ffffff" />
   <rect width="${W}" height="10" fill="${accent}" />
   <text x="80" y="190" font-family="${font}" font-size="88" font-weight="700" letter-spacing="-3" fill="${ink}">Sathvika K</text>
-  <text x="80" y="262" font-family="${font}" font-size="40" font-weight="600" fill="${accent}">Generative AI Engineer</text>
+  <text x="80" y="262" font-family="${font}" font-size="40" font-weight="600" fill="${accent}">AI Engineer</text>
   <text x="80" y="322" font-family="${font}" font-size="27" fill="${muted}">5+ years · LLM services, RAG and ML across healthcare, telecom and fintech</text>
   <rect x="80" y="390" width="1040" height="120" rx="16" fill="#f3f6f9" />
   ${steps.map((s, i) => {

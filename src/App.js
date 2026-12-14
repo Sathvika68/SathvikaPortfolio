@@ -4,7 +4,7 @@ import AiScene from './AiScene';
 import { profile, highlights, projects, showcase, verizonProjects, verizonShowcase, jobs, skills, education, certifications } from './resume';
 
 const RESUME = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent('https://sathvika-portfolio-ten.vercel.app/Sathvika-K-Resume.docx');
-const KIND = { data: 'Data', llm: 'LLM', code: 'Deterministic code', guard: 'Safety check', out: 'Output' };
+const KIND = { data: 'Data', llm: 'LLM', ml: 'ML model', code: 'Deterministic code', guard: 'Safety check', out: 'Output' };
 
 function EmailActions({ dark }) {
   return (
@@ -35,14 +35,14 @@ function Hero() {
       <div className="hero-grid">
       <div>
       <h1>Sathvika K</h1>
-      <p className="role big">Generative AI Engineer</p>
+      <p className="role big">AI Engineer</p>
       <p className="intro">{profile.intro}</p>
       <div className="cta">
         <a className="btn" href="#work">See the work</a>
         <a className="btn ghost" href={RESUME} target="_blank" rel="noreferrer">Resume</a>
       </div>
       <ul className="focus" aria-label="What I build">
-        {['LLM agents', 'RAG systems', 'Enterprise chatbots', 'LangChain & LlamaIndex', 'Fine-tuning (LoRA, QLoRA)', 'LLM serving with vLLM', 'Document intelligence', 'ML & NLP models', 'MLOps & CI/CD'].map((t) => <li key={t}>{t}</li>)}
+        {['LLM agents', 'RAG systems', 'Enterprise chatbots', 'LLM serving with vLLM', 'Document intelligence', 'ML & NLP models', 'MLOps & CI/CD'].map((t) => <li key={t}>{t}</li>)}
       </ul>
       </div>
       <AiScene />
@@ -121,7 +121,7 @@ function Work() {
       <div className="wrap">
         <p className="eyebrow">Selected work</p>
         <h2>Production AI systems I have built</h2>
-        <p className="lead">Four projects at ERISA Recovery and two at Verizon. The code belongs to the companies, so instead of code, each one shows how the system works. Click any step to see what it does.</p>
+        <p className="lead">Projects from ERISA Recovery, Verizon, Molina Healthcare and PayPal. The code belongs to the companies, so instead of code, each one shows how the system works. Click any step to see what it does.</p>
         <div className="legend">
           {Object.entries(KIND).map(([k, v]) => <span key={k} className={`k-${k}`}><i />{v}</span>)}
         </div>

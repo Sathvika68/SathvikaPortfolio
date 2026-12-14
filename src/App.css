@@ -13,6 +13,7 @@
   --k-code: #4fd1b5;
   --k-guard: #f2b45a;
   --k-out: #ffffff;
+  --k-ml: #ff8fa3;
   --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'Geist Mono', ui-monospace, Menlo, monospace;
 }
@@ -64,7 +65,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.12; letter-spacing:
 .legend span { display: inline-flex; align-items: center; gap: 8px; }
 .legend i { width: 10px; height: 10px; border-radius: 50%; background: var(--k); }
 
-.k-data { --k: var(--k-data); } .k-llm { --k: var(--k-llm); } .k-code { --k: var(--k-code); } .k-guard { --k: var(--k-guard); } .k-out { --k: var(--k-out); }
+.k-data { --k: var(--k-data); } .k-llm { --k: var(--k-llm); } .k-code { --k: var(--k-code); } .k-guard { --k: var(--k-guard); } .k-out { --k: var(--k-out); } .k-ml { --k: var(--k-ml); }
 
 .show { display: grid; grid-template-columns: 1fr 1.05fr; gap: 64px; align-items: start; padding-top: 72px; padding-bottom: 72px; border-bottom: 1px solid var(--navy-line); }
 .show:last-child { border-bottom: 0; }

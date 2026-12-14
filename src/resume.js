@@ -2,7 +2,7 @@
 
 export const profile = {
   name: 'Sathvika K',
-  title: 'Generative AI Engineer',
+  title: 'AI Engineer',
   intro: '5+ years building AI, ML and data solutions across healthcare, telecom and fintech. I build production LLM services, RAG systems and agentic workflows, and I keep LLMs to language tasks while calculations and decision rules run in deterministic code.',
   email: 'sathvikareddy507@gmail.com',
   linkedin: 'https://www.linkedin.com/in/sathvikareddy6678',
@@ -15,7 +15,7 @@ export const summary = [
   'Builds production LLM applications: RAG systems, enterprise chatbots, document intelligence and agentic, multi-step workflows using LangChain, REST APIs and microservices.',
   'Strong in prompt engineering (zero-shot, few-shot, chain-of-thought), LLM evaluation and hallucination reduction.',
   'Develops retrieval solutions with FAISS, Pinecone, Weaviate and Azure AI Search, and data pipelines with Python, Spark and Airflow.',
-  'Designs ML and NLP models with PyTorch, TensorFlow and Keras, and runs MLOps with MLflow, Kubeflow, Docker, Kubernetes and CI/CD.',
+  'Designs ML and NLP models with PyTorch, TensorFlow and Keras, and runs MLOps with MLflow, Docker, Kubernetes and CI/CD.',
   'Builds full-stack AI features with FastAPI backends, SSE streaming and React/TypeScript interfaces.',
 ];
 
@@ -38,7 +38,7 @@ export const showcase = {
       ['out', 'Daily leadership report', 'Runs every day and was approved for leadership reporting.'],
     ],
   },
-  'Medical Document Timeline Summarizer (On-Prem + Azure AI Foundry)': {
+  'Medical Document Timeline Summarizer': {
     summary: 'Turns long scanned documents and medical record notes into a dated event timeline and analysis report, with PHI removed before the model sees it.',
     metric: ['2', 'Foundry models tested against the on-prem version'],
     steps: [
@@ -50,31 +50,10 @@ export const showcase = {
       ['out', 'Timeline + report', 'Written to a results table. Runs as a nightly shadow job so it is compared with production first.'],
     ],
   },
-  'Similar-Case Scoring Engine': {
-    summary: 'Finds past cases most like a new one and ranks them with their outcomes. Deterministic, so the same input always gives the same answer.',
-    metric: ['29', 'reason-code weights across 3 matching tiers'],
-    steps: [
-      ['data', 'New case', 'A new case comes in.'],
-      ['data', 'Data warehouse search', 'Searches historical cases in the data warehouse.'],
-      ['code', '3-tier matching', 'Matches candidates across 3 tiers.'],
-      ['code', '29 reason-code weights', 'Applies weighted scoring, so every score can be explained.'],
-      ['out', 'Ranked similar cases', 'Ranked list with outcomes, validated against warehouse records and expert feedback.'],
-    ],
-  },
-  'LLM-Powered Call Summarization Pipeline': {
-    summary: 'Summarizes call recordings with an LLM and attaches each summary to the right record, checked twice before it is linked.',
-    metric: ['305', 'calls used to test the fix'],
-    steps: [
-      ['data', 'Recording / transcript', 'A call recording or transcript comes in.'],
-      ['llm', 'LLM summary on vLLM', 'Summarized by an LLM served on vLLM (migrated from Ollama).'],
-      ['guard', 'Two-tier verification', 'The match to a record is verified in two tiers before linking.'],
-      ['out', 'Linked to the right record', 'Fixed calls being attached to the wrong records.'],
-    ],
-  },
 };
 
 export const verizonShowcase = {
-  'RAG-Based Enterprise Chatbot': {
+  'Enterprise RAG Knowledge Assistant': {
     summary: 'A chatbot that answers questions from internal knowledge bases, grounded in the company\'s own documents instead of the model\'s memory.',
     metric: ['31%', 'higher answer accuracy'],
     steps: [
@@ -96,6 +75,28 @@ export const verizonShowcase = {
       ['out', 'Task completed', 'Monitoring and feedback loops track performance in production.'],
     ],
   },
+  'Clinical Text NLP and Summarization': {
+    summary: 'Classifies clinical documents with NLP models, and prototyped LLM summarization and entity extraction for clinical text.',
+    metric: ['29%', 'higher prediction accuracy across healthcare ML models'],
+    steps: [
+      ['data', 'Clinical documents', 'Clinical documents and healthcare data come in.'],
+      ['code', 'Spark + AWS Glue pipelines', 'Prepares large healthcare datasets; Spark pipelines ran 30% faster.'],
+      ['ml', 'NLP text classification', 'Classifies clinical documents automatically for analytics and reporting.'],
+      ['llm', 'LLM summarization (prototype)', 'Prototyped LLM summarization and entity extraction for clinical text.'],
+      ['out', 'Labeled documents + insights', 'Feeds downstream analytics and reporting.'],
+    ],
+  },
+  'Fraud Anomaly Detection': {
+    summary: 'Flags fraudulent transactions with machine learning anomaly detection, so suspicious activity is caught early.',
+    metric: ['28%', 'higher analytical accuracy on financial data'],
+    steps: [
+      ['data', 'Transactions', 'Financial transaction data comes in.'],
+      ['code', 'Python, Spark + SQL pipelines', 'Builds clean, reliable datasets; SQL workflows were made 22% faster.'],
+      ['code', 'Feature engineering', 'Turns raw transactions into signals the model can learn from.'],
+      ['ml', 'ML anomaly detection', 'Scores each transaction and flags the unusual ones.'],
+      ['out', 'Flagged transactions + dashboards', 'Supports proactive fraud monitoring and reporting.'],
+    ],
+  },
 };
 
 export const projects = [
@@ -110,7 +111,7 @@ export const projects = [
     tech: ['Python', 'SQL Server', 'LLM', 'Prompt Engineering', 'Rule-Based Decision Logic', 'Data Validation', 'Scheduled Batch Jobs', 'Reporting'],
   },
   {
-    name: 'Medical Document Timeline Summarizer (On-Prem + Azure AI Foundry)',
+    name: 'Medical Document Timeline Summarizer',
     where: 'ERISA Recovery',
     flow: ['Scanned documents + medical record notes', 'Document Intelligence OCR', 'Azure De-identification Service', 'Foundry LLM', 'Real values restored', 'Dated event timeline + analysis report', 'Results table'],
     points: [
@@ -119,31 +120,11 @@ export const projects = [
     ],
     tech: ['FastAPI', 'vLLM', 'SSE', 'Azure AI Foundry', 'Document Intelligence', 'De-identification Service', 'Function Apps', 'Azure DevOps'],
   },
-  {
-    name: 'Similar-Case Scoring Engine',
-    where: 'ERISA Recovery',
-    flow: ['New case', 'Search historical cases in the data warehouse', 'Match across 3 tiers', 'Apply 29 reason-code weights', 'Ranked similar cases with outcomes'],
-    points: [
-      'Replaced the old approach with a deterministic scoring pipeline, so results can be repeated and explained.',
-      'Validated the scores against data warehouse records and subject-matter expert feedback.',
-    ],
-    tech: ['Python', 'SQL Server', 'Data Warehouse', 'Weighted Similarity Scoring', 'Multi-Tier Matching', 'Feature Weighting', 'Data Validation'],
-  },
-  {
-    name: 'LLM-Powered Call Summarization Pipeline',
-    where: 'ERISA Recovery',
-    flow: ['Call recording / transcript', 'LLM summary (vLLM)', 'Two-tier verification', 'Summary linked to the correct record'],
-    points: [
-      'Fixed calls being linked to the wrong records by adding two-tier verification, tested on 305 calls.',
-      'Migrated model serving from Ollama to vLLM.',
-    ],
-    tech: ['Python', 'vLLM', 'Ollama', 'LLM Summarization', 'Prompt Engineering', 'Entity Matching', 'Two-Tier Verification'],
-  },
 ];
 
 export const verizonProjects = [
   {
-    name: 'RAG-Based Enterprise Chatbot',
+    name: 'Enterprise RAG Knowledge Assistant',
     where: 'Verizon',
     points: [
       'Designed and deployed a RAG-based enterprise chatbot using Azure OpenAI and Azure AI Search vector search for contextual question answering across internal knowledge bases.',
@@ -161,6 +142,24 @@ export const verizonProjects = [
       'Built AI monitoring and feedback mechanisms, secure API gateways and CI/CD for AI applications.',
     ],
     tech: ['LLM Agents', 'Tool Calling', 'REST APIs', 'Azure OpenAI', 'CI/CD', 'Monitoring'],
+  },
+  {
+    name: 'Clinical Text NLP and Summarization',
+    where: 'Molina Healthcare',
+    points: [
+      'Built NLP text-classification models for clinical documents and prototyped LLM-based summarization and entity extraction for clinical text.',
+      'Designed Spark pipelines that processed large healthcare datasets 30% faster, and built ETL pipelines with AWS Glue.',
+    ],
+    tech: ['Python', 'NLP', 'Text Classification', 'LLM Summarization', 'Entity Extraction', 'Spark', 'AWS Glue'],
+  },
+  {
+    name: 'Fraud Anomaly Detection',
+    where: 'PayPal',
+    points: [
+      'Built machine learning anomaly detection to flag fraudulent transactions for proactive monitoring.',
+      'Built data models in Python and SQL that improved analytical accuracy 28%, and made SQL workflows 22% faster.',
+    ],
+    tech: ['Python', 'SQL', 'Spark', 'Anomaly Detection', 'Feature Engineering', 'Machine Learning'],
   },
 ];
 
@@ -181,54 +180,47 @@ export const jobs = [
   {
     company: 'Verizon', role: 'Gen AI Engineer', dates: 'Nov 2025 – May 2026', place: 'Irving, Texas',
     points: [
-      'Designed a scalable GenAI architecture using Azure OpenAI, improving response latency by 27% and enabling real-time conversational intelligence.',
-      'Improved LLM response accuracy for enterprise conversational AI by 31% through prompt engineering and retrieval optimization.',
-      'Designed and deployed a RAG-based enterprise chatbot using Azure OpenAI and Azure AI Search vector search.',
-      'Built LLM document summarization and Q&A pipelines and document processing with Azure AI Document Intelligence.',
-      'Developed LLM-powered conversational agents that integrate REST APIs and external tools for multi-step reasoning and task automation.',
-      'Optimized LLM inference pipelines, improving compute utilization and reducing operational costs.',
-      'Built AI monitoring and feedback mechanisms, secure API gateways and CI/CD pipelines for AI applications.',
-      'Built an end-to-end application with FastAPI backend APIs and integrated UI workflows for real-time conversation.',
+      'Designed a GenAI architecture on Azure OpenAI that cut response latency 27% for real-time conversational applications.',
+      'Raised LLM answer accuracy 31% for enterprise conversational AI through prompt engineering and retrieval tuning.',
+      'Built and deployed a RAG chatbot on Azure OpenAI and Azure AI Search vector search that answers questions from internal knowledge bases.',
+      'Built LLM conversational agents that call REST APIs and external tools to complete multi-step tasks.',
+      'Built document summarization and Q&A pipelines with Azure AI Document Intelligence, automating data extraction that was previously reviewed by hand.',
+      'Built the FastAPI backend for a real-time conversational app, with monitoring, user feedback loops and CI/CD for AI deployments.',
     ],
   },
   {
     company: 'Molina Healthcare', role: 'AI/ML Engineer', dates: 'Aug 2023 – Oct 2025', place: 'Dallas, Texas',
     points: [
-      'Developed machine learning models in Python, improving prediction accuracy by 29% across healthcare datasets.',
-      'Designed Spark data pipelines that improved processing speed by 30% for distributed healthcare analytics.',
-      'Implemented NLP models for text classification across clinical documents.',
-      'Built ETL pipelines with AWS Glue for reliable integration of healthcare data.',
-      'Developed predictive analytics for risk assessment, and built APIs for machine learning models.',
-      'Prototyped LLM-based NLP enhancements for clinical text, including summarization and entity extraction.',
-      'Automated data validation in Python and built real-time dashboards with cloud monitoring.',
+      'Built machine learning models in Python for healthcare prediction tasks, improving prediction accuracy 29%.',
+      'Built NLP text-classification models for clinical documents and prototyped LLM-based summarization and entity extraction for clinical text.',
+      'Designed Spark pipelines that processed large healthcare datasets 30% faster, and built ETL pipelines with AWS Glue.',
+      'Built predictive risk-assessment models and served them through APIs to enterprise applications.',
+      'Automated data validation in Python and built real-time dashboards with cloud monitoring for healthcare reporting.',
     ],
   },
   {
     company: 'PayPal', role: 'Data Scientist', dates: 'Jun 2020 – Jul 2022', place: 'India',
     points: [
-      'Developed data models using Python and SQL, improving analytical accuracy by 28% across financial datasets.',
-      'Implemented machine learning anomaly detection to identify fraudulent transactions and enable proactive monitoring.',
-      'Optimized SQL queries and data workflows, improving performance by 22%.',
-      'Built data pipelines with Python, Spark and SQL for enterprise reporting.',
-      'Applied feature engineering and machine learning to improve forecasting models for financial planning.',
-      'Designed dashboards and automated reporting workflows with governance practices.',
+      'Built machine learning anomaly detection to flag fraudulent transactions for proactive monitoring.',
+      'Built data models in Python and SQL that improved analytical accuracy 28% on financial datasets.',
+      'Optimized SQL queries and data workflows, making analytics 22% faster for time-sensitive financial operations.',
+      'Built Python, Spark and SQL pipelines, forecasting features and automated dashboards for financial reporting.',
     ],
   },
 ];
 
 export const skills = [
-  ['Generative AI & LLMs', 'Azure OpenAI / Azure AI Foundry, OpenAI API, Hugging Face, LangChain, LlamaIndex, LLM Agents, RAG, Prompt Engineering, Embeddings, Vector Search, LLM Evaluation, Fine-tuning (LoRA, QLoRA, PEFT), Guardrails'],
-  ['LLM Serving & APIs', 'vLLM, Ollama, GPU model serving, FastAPI, REST APIs, SSE streaming'],
-  ['Machine Learning', 'PyTorch, TensorFlow, Keras, NLP, Predictive Modeling, Feature Engineering, Model Evaluation'],
   ['Programming', 'Python (Pandas, NumPy), SQL, JavaScript, TypeScript, React'],
-  ['MLOps & Deployment', 'MLflow, Kubeflow, Docker, Kubernetes, CI/CD (Azure DevOps, Jenkins, GitHub Actions)'],
-  ['Cloud', 'Azure (AI Foundry, OpenAI, Container Apps, Function Apps, Document Intelligence, De-identification Service, AI Search, Key Vault, Managed Identity, Azure SQL), AWS (S3, Lambda, Glue), GCP (Vertex AI)'],
+  ['Generative AI & LLMs', 'Azure OpenAI / Azure AI Foundry, OpenAI API, Hugging Face, LangChain, LLM Agents, RAG, Prompt Engineering (Zero-shot / Few-shot / Chain-of-Thought), Embeddings, Vector Search, LLM Evaluation, Guardrails'],
+  ['LLM Serving & APIs', 'vLLM, Ollama, GPU model serving, FastAPI, REST APIs, SSE streaming'],
+  ['Machine Learning', 'PyTorch, TensorFlow, Keras, NLP, Predictive Modeling, Anomaly Detection, Feature Engineering, Model Evaluation'],
+  ['MLOps & Deployment', 'MLflow, Docker, Kubernetes, CI/CD (Azure DevOps, Jenkins, GitHub Actions)'],
+  ['Cloud', 'Azure (AI Foundry, OpenAI, Container Apps, Function Apps, AI Document Intelligence, De-identification Service, AI Search, Key Vault, Managed Identity, Azure SQL), AWS (S3, Lambda, Glue)'],
   ['Data Engineering', 'SQL Server, Snowflake, BigQuery, Apache Spark, Kafka, Airflow, ETL Pipelines'],
   ['Vector Databases', 'FAISS, Pinecone, Weaviate, ChromaDB, Azure AI Search'],
   ['Monitoring', 'Prometheus, Grafana, ELK Stack'],
-  ['Security & Responsible AI', 'PHI de-identification, HIPAA, data minimization, access controls, SHAP, LIME, Differential Privacy'],
+  ['Security & Responsible AI', 'PHI de-identification, HIPAA, data minimization, access controls, SHAP, LIME'],
   ['Visualization', 'Power BI, Streamlit, Jupyter Notebooks'],
-  ['Graph & Knowledge', 'Neo4j, RDF, SPARQL'],
 ];
 
 export const education = [
@@ -240,5 +232,4 @@ export const certifications = [
   'Microsoft Certified: Azure AI Engineer Associate',
   'AWS Certified Cloud Practitioner',
   'Business Analytics and Data Science Certification, Missouri University of Science and Technology',
-  'Introduction to Python Programming, Udemy',
 ];
