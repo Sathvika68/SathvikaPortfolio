@@ -180,22 +180,22 @@ export const jobs = [
   {
     company: 'Verizon', role: 'Gen AI Engineer', dates: 'Nov 2025 – May 2026', place: 'Irving, Texas',
     points: [
-      'Designed a GenAI architecture on Azure OpenAI that cut response latency 27% for real-time conversational applications.',
-      'Raised LLM answer accuracy 31% for enterprise conversational AI through prompt engineering and retrieval tuning.',
-      'Built and deployed a RAG chatbot on Azure OpenAI and Azure AI Search vector search that answers questions from internal knowledge bases.',
-      'Built LLM conversational agents that call REST APIs and external tools to complete multi-step tasks.',
-      'Built document summarization and Q&A pipelines with Azure AI Document Intelligence, automating data extraction that was previously reviewed by hand.',
-      'Built the FastAPI backend for a real-time conversational app, with monitoring, user feedback loops and CI/CD for AI deployments.',
+      'Designed the GenAI architecture on Azure OpenAI for enterprise conversational AI, cutting response latency 27%.',
+      'Raised LLM answer accuracy 31% by tuning prompts (zero-shot, few-shot, chain-of-thought) and retrieval over internal knowledge bases.',
+      'Deployed a production RAG chatbot on Azure OpenAI and Azure AI Search, grounding answers in internal documents.',
+      'Built LLM agents that call REST APIs and external tools to complete multi-step tasks end to end.',
+      'Built document summarization and Q&A pipelines with Azure AI Document Intelligence, replacing manual data extraction and review.',
+      'Built the FastAPI backend for the real-time app, with monitoring, feedback loops and CI/CD in production.',
     ],
   },
   {
     company: 'Molina Healthcare', role: 'AI/ML Engineer', dates: 'Aug 2023 – Oct 2025', place: 'Dallas, Texas',
     points: [
-      'Built machine learning models in Python for healthcare prediction tasks, improving prediction accuracy 29%.',
-      'Built NLP text-classification models for clinical documents and prototyped LLM-based summarization and entity extraction for clinical text.',
-      'Designed Spark pipelines that processed large healthcare datasets 30% faster, and built ETL pipelines with AWS Glue.',
-      'Built predictive risk-assessment models and served them through APIs to enterprise applications.',
-      'Automated data validation in Python and built real-time dashboards with cloud monitoring for healthcare reporting.',
+      'Built and evaluated machine learning models in Python on healthcare datasets, improving prediction accuracy 29%.',
+      'Built NLP models that classify clinical documents, and prototyped LLM summarization and entity extraction.',
+      'Designed Spark pipelines that processed large healthcare datasets 30% faster, and built AWS Glue ETL pipelines feeding analytics.',
+      'Built predictive risk-assessment models and exposed them through APIs so enterprise applications could use the scores.',
+      'Automated data validation in Python and built real-time dashboards, so reporting ran on trusted data.',
     ],
   },
   {
