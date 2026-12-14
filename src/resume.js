@@ -1,7 +1,7 @@
-// Every line on the site comes from Sathvika K's resume.
+// Every line on the site comes from Sathvika Kottha's resume.
 
 export const profile = {
-  name: 'Sathvika K',
+  name: 'Sathvika Kottha',
   title: 'AI Engineer',
   intro: '5+ years building AI, ML and data solutions across healthcare, telecom and fintech. I build production LLM services, RAG systems and agentic workflows, and I keep LLMs to language tasks while calculations and decision rules run in deterministic code.',
   email: 'sathvikareddy507@gmail.com',

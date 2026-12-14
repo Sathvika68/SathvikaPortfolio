@@ -3,7 +3,7 @@ import './App.css';
 import AiScene from './AiScene';
 import { profile, highlights, projects, showcase, verizonProjects, verizonShowcase, jobs, skills, education, certifications } from './resume';
 
-const RESUME = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent('https://sathvika-k.vercel.app/Sathvika-K-Resume.docx');
+const RESUME = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent('https://sathvika-k.vercel.app/Sathvika-Kottha-Resume.docx');
 const KIND = { data: 'Data', llm: 'LLM', ml: 'ML model', code: 'Deterministic code', guard: 'Safety check', out: 'Output' };
 
 function EmailActions({ dark }) {
@@ -16,7 +16,7 @@ function Header() {
   return (
     <header className="top">
       <div className="wrap top-in">
-        <a href="#home" className="mark">Sathvika K</a>
+        <a href="#home" className="mark">Sathvika Kottha</a>
         <nav aria-label="Sections">
           <a href="#work">Work</a>
           <a href="#experience">Experience</a>
@@ -34,7 +34,7 @@ function Hero() {
     <section id="home" className="hero wrap">
       <div className="hero-grid">
       <div>
-      <h1>Sathvika K</h1>
+      <h1>Sathvika Kottha</h1>
       <p className="role big">AI Engineer</p>
       <p className="intro">{profile.intro}</p>
       <div className="cta">

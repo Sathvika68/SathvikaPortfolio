@@ -14,7 +14,7 @@ const steps = ['Documents', 'OCR', 'De-identify', 'LLM', 'Timeline'];
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <rect width="${W}" height="${H}" fill="#ffffff" />
   <rect width="${W}" height="10" fill="${accent}" />
-  <text x="80" y="190" font-family="${font}" font-size="88" font-weight="700" letter-spacing="-3" fill="${ink}">Sathvika K</text>
+  <text x="80" y="190" font-family="${font}" font-size="88" font-weight="700" letter-spacing="-3" fill="${ink}">Sathvika Kottha</text>
   <text x="80" y="262" font-family="${font}" font-size="40" font-weight="600" fill="${accent}">AI Engineer</text>
   <text x="80" y="322" font-family="${font}" font-size="27" fill="${muted}">5+ years · LLM services, RAG and ML across healthcare, telecom and fintech</text>
   <rect x="80" y="390" width="1040" height="120" rx="16" fill="#f3f6f9" />
@@ -22,8 +22,8 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
     const x = 120 + i * 205;
     return `<circle cx="${x + 14}" cy="450" r="14" fill="${ink}" />
       <text x="${x + 14}" y="456" text-anchor="middle" font-family="${mono}" font-size="15" fill="#fff">${i + 1}</text>
-      <text x="${x + 38}" y="458" font-family="${mono}" font-size="22" fill="${i === steps.length - 1 ? accent : ink}">${s}</text>
-      ${i < steps.length - 1 ? `<rect x="${x + 158}" y="449" width="34" height="2" fill="${accent}" />` : ''}`;
+      <text x="${x + 38}" y="458" font-family="${mono}" font-size="18" fill="${i === steps.length - 1 ? accent : ink}">${s}</text>
+      ${i < steps.length - 1 ? `<rect x="${x + 172}" y="449" width="22" height="2" fill="${accent}" />` : ''}`;
   }).join('')}
 </svg>`;
 
