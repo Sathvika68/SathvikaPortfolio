@@ -165,7 +165,7 @@ export const verizonProjects = [
 
 export const jobs = [
   {
-    company: 'ERISA Recovery', note: 'Healthcare Revenue Solutions', role: 'AI Engineer', dates: 'Jun 2026 – Present', place: 'Plano, Texas',
+    company: 'ERISA Recovery', role: 'AI Engineer', dates: 'Jun 2026 – Present', place: 'Plano, Texas',
     points: [
       'Built an LLM-powered Aged Pipeline Analyzer that recommends whether to close, reassign or follow up on claims open 90+ days, with all calculations and decision rules in Python. Validated against 30,000+ closed claims and approved for daily leadership reporting.',
       'Rebuilt the on-prem Claim Timeline Summarizer with FastAPI, vLLM and SSE streaming, then built an Azure AI Foundry version with a PHI-safe flow: OCR, then de-identification, so the LLM only sees de-identified text.',
